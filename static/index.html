@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-AU">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CareConnect | Margaret</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body>
+<header class="top"><a class="brand" href="/" aria-label="CareConnect home"><span class="brandmark">+</span><span>CareConnect <small>AI</small></span></a><span class="header-note">Aged care communication practice</span><span class="chip"><span class="dot"></span> Fictional simulation</span></header>
+<main>
+  <section class="heading"><div><div class="eyebrow">COMMUNICATION PRACTICE</div><h1>Meet Margaret.</h1><p>Practise a respectful conversation about personal care.</p></div><div class="session-status"><span id="sessionState">Not started</span><strong id="timer">00:00</strong></div></section>
+  <div class="workspace">
+    <aside class="sidebar">
+      <section class="profile card">
+        <div class="portrait" aria-label="Margaret, fictional character"><span class="initial">M</span><div class="portrait-ring"></div></div>
+        <div class="profile-text"><h2>Margaret</h2><p>82 years old · Resident</p><span class="mood" id="mood">Reluctant</span></div>
+        <div class="scenario"><h3>Today's scenario</h3><p>Margaret has mild memory loss and believes she may have already showered. She prefers a warm room, privacy and time to decide.</p><h3>Your objective</h3><p>Listen, establish trust and offer choices. Respect her decision, even if she declines.</p></div>
+      </section>
+      <section class="card tips"><h3>Before you begin</h3><ul><li>Speak slowly and clearly.</li><li>Ask before providing care.</li><li>Protect comfort and dignity.</li></ul><button id="trainer" class="secondary danger-text" disabled>Pause &amp; seek trainer support</button></section>
+    </aside>
+    <section class="card conversation" aria-label="Conversation">
+      <header class="conversation-head"><div><h2>Practice conversation</h2><p id="engine">Checking AI availability…</p></div><button class="secondary" id="end" disabled>End session</button></header>
+      <div id="welcome" class="welcome">
+        <div class="welcome-icon" aria-hidden="true">◉</div>
+        <h2>Ready to talk?</h2>
+        <p>Use your microphone for a turn-by-turn voice conversation. You can pause at any time.</p>
+        <label for="mode">Conversation engine</label>
+        <select id="mode"><option value="gemini">Gemini AI</option><option value="rule-based">Local practice (rule-based)</option></select>
+        <p class="privacy">Use fictional dialogue only. Audio may be processed by your browser's speech service; Gemini mode sends conversation text to Google. This prototype does not save transcripts to disk.</p>
+        <label class="consent"><input type="checkbox" id="agree"> I understand and will not enter real resident or student information.</label>
+        <button id="start" class="primary" disabled>Start voice session</button>
+      </div>
+      <div id="active" hidden>
+        <div class="transcript" id="transcript" aria-live="polite" aria-label="Conversation transcript"></div>
+        <div class="controls">
+          <div id="notification" class="notice" role="status" hidden></div>
+          <div class="voice-controls">
+            <button id="replay" class="quiet" disabled title="Replay last response">↻ Replay</button>
+            <button id="mic" class="mic" title="Start speaking" aria-label="Start speaking" disabled><span class="mic-icon" aria-hidden="true"></span></button>
+            <button id="mute" class="quiet" aria-pressed="false">Mute voice</button>
+          </div>
+          <div id="voiceStatus" class="voice-status" role="status">Ready when you are</div>
+          <form id="composer"><label for="input" class="sr-only">Type a message</label><input id="input" maxlength="1500" placeholder="Or type your message…" autocomplete="off"><button class="primary" id="send" type="submit">Send</button></form>
+          <label class="review-choice"><input type="checkbox" id="reviewVoice"> Review voice transcript before sending</label>
+          <div class="smallprint">Push to talk · English (Australia) · <span id="turns">0 / 16 turns</span></div>
+        </div>
+      </div>
+      <section id="results" hidden class="results">
+        <div id="resultBanner" class="result-banner"><span id="resultEyebrow" class="eyebrow"></span><h2 id="resultTitle"></h2><p id="resultText"></p></div>
+        <h3>Communication feedback</h3><div id="feedback" class="feedback"></div>
+        <h3>Session metrics</h3><div class="metrics" id="metrics"></div><p class="smallprint" id="costNote"></p>
+        <button id="restart" class="primary">Start a new session</button>
+      </section>
+    </section>
+  </div>
+  <footer>Training prototype · Not a clinical assessment · No real resident data · No persistent transcript storage</footer>
+</main>
+</body></html>
